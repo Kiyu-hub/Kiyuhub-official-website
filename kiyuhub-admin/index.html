@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiyuhub Admin Portal & CMS Dashboard</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <!-- Top Admin Header Bar -->
+    <nav class="admin-navbar">
+        <div class="admin-nav-container">
+            <a href="../index.html" class="admin-brand">
+                <img src="../images/svg_logo.svg" alt="Kiyuhub Logo" class="admin-logo">
+                <span class="admin-badge-tag">CMS Portal</span>
+            </a>
+            <div class="admin-nav-right">
+                <div class="admin-status-indicator">
+                    <span class="status-dot"></span>
+                    <span>Live Site Sync Active</span>
+                </div>
+                <a href="../index.html" target="_blank" class="btn-admin btn-admin-secondary">
+                    <i class="fas fa-globe"></i> View Public Site
+                </a>
+                <button id="adminLogoutBtn" class="btn-admin btn-admin-danger" type="button">
+                    <i class="fas fa-sign-out-alt"></i> Log Out
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Screen (Unauthenticated) -->
+    <div id="adminLoginWrapper" class="admin-login-wrapper">
+        <div class="admin-login-card">
+            <div class="login-icon-box">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h2>Kiyuhub Admin Portal</h2>
+            <p>Sign in to manage homepage copy, portfolio projects, team members, and contact inquiries.</p>
+            
+            <form id="adminLoginForm">
+                <div class="admin-form-group">
+                    <label for="adminEmail">Administrator Email</label>
+                    <div class="admin-input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="adminEmail" name="email" class="admin-input" placeholder="kiyuhubofficial@gmail.com" required>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label for="adminPassword">Password</label>
+                    <div class="admin-input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="adminPassword" name="password" class="admin-input" placeholder="Enter password" required>
+                        <button type="button" id="togglePasswordBtn" class="password-toggle-btn" title="Toggle password visibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-admin-submit">
+                    <i class="fas fa-right-to-bracket"></i> Sign In to Dashboard
+                </button>
+            </form>
+
+            <button type="button" id="demoLoginBtn" class="btn-demo-login">
+                <i class="fas fa-bolt" style="color: #22C55E;"></i> One-Click Demo Admin Login
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Admin Workspace (Authenticated) -->
+    <div id="adminWorkspace" class="admin-workspace hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-nav">
+                <button class="admin-nav-btn active" data-tab="dashboard">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </button>
+                <button class="admin-nav-btn" data-tab="portfolio">
+                    <i class="fas fa-folder-open"></i> Portfolio & Projects
+                </button>
+                <button class="admin-nav-btn" data-tab="content">
+                    <i class="fas fa-pen-to-square"></i> Hero & Page Copy
+                </button>
+                <button class="admin-nav-btn" data-tab="team">
+                    <i class="fas fa-users"></i> Executive Team
+                </button>
+                <button class="admin-nav-btn" data-tab="services">
+                    <i class="fas fa-laptop-code"></i> Services & Programs
+                </button>
+                <button class="admin-nav-btn" data-tab="inquiries">
+                    <i class="fas fa-inbox"></i> Inquiries Inbox
+                    <span id="unreadInquiriesPill" class="unread-count-pill" style="display:none;">0</span>
+                </button>
+                <button class="admin-nav-btn" data-tab="settings">
+                    <i class="fas fa-gear"></i> System Settings
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Panes -->
+        <main class="admin-main-content">
+            
+            <!-- Tab 1: Dashboard Overview -->
+            <section id="tab-dashboard" class="tab-pane active">
+                <h2 class="admin-section-title">Dashboard Overview</h2>
+                <p class="admin-section-subtitle">Real-time statistics, active projects summary, and recent portal activity.</p>
+
+                <div class="admin-kpi-grid">
+                    <div class="admin-kpi-card">
+                        <div class="kpi-icon-box kpi-green"><i class="fas fa-folder-closed"></i></div>
+                        <div class="kpi-info">
+                            <h4>Total Projects</h4>
+                            <div class="kpi-value" id="kpiTotalProjects">5</div>
+                        </div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="kpi-icon-box kpi-blue"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="kpi-info">
+                            <h4>Youth Trained</h4>
+                            <div class="kpi-value">500+</div>
+                        </div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="kpi-icon-box kpi-purple"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="kpi-info">
+                            <h4>Inquiries</h4>
+                            <div class="kpi-value" id="kpiUnreadInquiries">1</div>
+                        </div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="kpi-icon-box kpi-orange"><i class="fas fa-user-tie"></i></div>
+                        <div class="kpi-info">
+                            <h4>Team Members</h4>
+                            <div class="kpi-value" id="kpiTeamMembers">3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="admin-card-box">
+                        <div class="admin-card-header">
+                            <h3><i class="fas fa-bolt" style="color:#22C55E;"></i> Quick Shortcuts</h3>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                            <button onclick="document.querySelector('[data-tab=\'portfolio\']').click()" class="btn-admin btn-admin-secondary" style="justify-content:flex-start;">
+                                <i class="fas fa-plus-circle text-emerald-500"></i> Add New Portfolio Project
+                            </button>
+                            <button onclick="document.querySelector('[data-tab=\'content\']').click()" class="btn-admin btn-admin-secondary" style="justify-content:flex-start;">
+                                <i class="fas fa-edit text-blue-500"></i> Edit Hero Section Copy
+                            </button>
+                            <button onclick="document.querySelector('[data-tab=\'inquiries\']').click()" class="btn-admin btn-admin-secondary" style="justify-content:flex-start;">
+                                <i class="fas fa-inbox text-purple-500"></i> View Contact Form Inquiries
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-header">
+                            <h3><i class="fas fa-clock-rotate-left"></i> Recent Activity Logs</h3>
+                        </div>
+                        <ul id="adminActivityLogs" style="list-style:none; padding:0; margin:0;">
+                            <!-- Activity log items injected dynamically -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Portfolio & Projects Manager -->
+            <section id="tab-portfolio" class="tab-pane">
+                <h2 class="admin-section-title">Portfolio & Projects Manager</h2>
+                <p class="admin-section-subtitle">Add, edit, or delete projects featured on the Kiyuhub homepage.</p>
+
+                <div class="admin-card-box">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-plus"></i> Add or Edit Project</h3>
+                    </div>
+                    <form id="addProjectForm">
+                        <div class="form-grid-2">
+                            <div class="admin-form-group">
+                                <label>Project Title</label>
+                                <input type="text" name="projectTitle" class="admin-input" placeholder="e.g. KiyuMart" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Client / Category Label</label>
+                                <input type="text" name="projectClient" class="admin-input" placeholder="e.g. Marketplace Platform" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Category Tag</label>
+                                <select name="projectCategorySelect" id="projectCategorySelect" class="admin-input">
+                                    <option value="E-Commerce">E-Commerce</option>
+                                    <option value="Health Tech">Health Tech</option>
+                                    <option value="Career Tool">Career Tool</option>
+                                    <option value="Enterprise">Enterprise</option>
+                                    <option value="Social Impact">Social Impact</option>
+                                    <option value="FinTech">FinTech</option>
+                                    <option value="EdTech">EdTech</option>
+                                    <option value="Mobile App">Mobile App</option>
+                                    <option value="Hardware">Hardware</option>
+                                    <option value="AI & Cloud">AI & Cloud</option>
+                                    <option value="Custom">Custom / Other Category...</option>
+                                </select>
+                            </div>
+                            <div class="admin-form-group" id="customCategoryWrapper" style="display:none;">
+                                <label>Custom Category Name</label>
+                                <input type="text" name="projectCustomCategory" id="projectCustomCategory" class="admin-input" placeholder="e.g. Web3 & Blockchain">
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Button Mode / Project Status</label>
+                                <select name="projectButtonMode" id="projectButtonMode" class="admin-input">
+                                    <option value="visit">Visit Mode (Active Website Link)</option>
+                                    <option value="in_progress">In Progress (Under Development)</option>
+                                </select>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Project URL (Website Link - used in Visit Mode)</label>
+                                <input type="text" name="projectLink" class="admin-input" placeholder="e.g. https://kiyumart.netlify.app">
+                            </div>
+                            <div class="admin-form-group form-field-full">
+                                <div class="image-uploader-label-row">
+                                    <label style="margin-bottom:0; font-weight:600;">Project Image / Logo</label>
+                                    <div class="image-uploader-tabs" id="projectImageTabs">
+                                        <button type="button" class="image-tab-btn active" onclick="switchImageSourceTab('project', 'upload')">
+                                            <i class="fas fa-upload"></i> Upload Image
+                                        </button>
+                                        <button type="button" class="image-tab-btn" onclick="switchImageSourceTab('project', 'url')">
+                                            <i class="fas fa-link"></i> Image URL
+                                        </button>
+                                        <button type="button" class="image-tab-btn" onclick="switchImageSourceTab('project', 'presets')">
+                                            <i class="fas fa-images"></i> Preset Logos
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden primary input used by form submit -->
+                                <input type="hidden" name="projectImageUrl" id="projectImageUrlInput" value="../images/kiyumart logo.png" required>
+
+                                <!-- Upload Box View -->
+                                <div id="projectUploadBox" class="image-dropzone-box">
+                                    <input type="file" id="projectFileInput" accept="image/*" class="admin-file-hidden" onchange="handleImageFileUpload(event, 'project')">
+                                    <div class="dropzone-inner" onclick="document.getElementById('projectFileInput').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event, 'project')">
+                                        <i class="fas fa-cloud-arrow-up dropzone-icon"></i>
+                                        <p class="dropzone-title">Click to browse or drag & drop project image / logo</p>
+                                        <span class="dropzone-hint">Supports PNG, JPG, JPEG, SVG, WebP</span>
+                                        <div class="auto-bg-feature-badge" style="background:#F1F5F9; color:#475569; border-color:#CBD5E1;">
+                                            <i class="fas fa-magic"></i> Optional 1-Click Background Removal Available
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- URL Input View -->
+                                <div id="projectUrlBox" class="image-url-box" style="display:none;">
+                                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                        <input type="text" id="projectImageUrlTextInput" class="admin-input" placeholder="../images/kiyumart logo.png or https://..." oninput="updateImagePreview('project', this.value)" style="margin:0; flex:1; min-width:200px;">
+                                        <button type="button" class="btn-admin btn-admin-primary btn-admin-sm" onclick="applyMagicBackgroundRemoval('project')" style="white-space:nowrap;">
+                                            <i class="fas fa-wand-magic-sparkles"></i> Remove Background
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Presets View -->
+                                <div id="projectPresetsBox" class="image-presets-box" style="display:none;">
+                                    <div class="preset-images-wrapper">
+                                        <span class="preset-chip" onclick="setPresetImage('../images/kiyumart logo.png')">KiyuMart Logo</span>
+                                        <span class="preset-chip" onclick="setPresetImage('../images/Tasly ghana.png')">Tasly Ghana</span>
+                                        <span class="preset-chip" onclick="setPresetImage('../images/Devignite.png')">DevIgnite</span>
+                                        <span class="preset-chip" onclick="setPresetImage('../images/NexaBridge.svg')">NexaBridge</span>
+                                        <span class="preset-chip" onclick="setPresetImage('../images/Aidershub.jpeg')">AidersHub</span>
+                                        <span class="preset-chip" onclick="setPresetImage('../images/favicon.png')">NVTI School</span>
+                                        <span class="preset-chip" onclick="setPresetImage('../images/svg_logo.svg')">Kiyuhub SVG</span>
+                                    </div>
+                                </div>
+
+                                <!-- Live Preview Row -->
+                                <div id="projectPreviewWrapper" class="image-preview-card" style="display:none;">
+                                    <div class="preview-img-container" title="Transparency checkerboard background">
+                                        <img id="projectPreviewImg" src="" alt="Project Preview">
+                                    </div>
+                                    <div class="preview-details">
+                                        <div class="preview-badges-row">
+                                            <span class="preview-source-badge" id="projectPreviewBadge">Selected Image</span>
+                                            <span class="preview-transparent-badge" id="projectTransparentBadge" style="display:none;">
+                                                <i class="fas fa-wand-magic-sparkles"></i> Transparent
+                                            </span>
+                                        </div>
+                                        <span class="preview-path-text" id="projectPreviewText"></span>
+                                    </div>
+                                    <div class="preview-actions-group">
+                                        <button type="button" class="btn-magic-bg" id="projectMagicBtn" onclick="applyMagicBackgroundRemoval('project')" title="Remove background & make transparent">
+                                            <i class="fas fa-wand-magic-sparkles"></i> Remove Background
+                                        </button>
+                                        <button type="button" class="btn-restore-bg" id="projectRestoreBtn" onclick="restoreOriginalImage('project')" style="display:none;" title="Restore original image">
+                                            <i class="fas fa-undo"></i> Restore Original
+                                        </button>
+                                        <button type="button" class="btn-clear-preview" onclick="clearImageSelection('project')" title="Clear / Change Image">
+                                            <i class="fas fa-times"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="admin-form-group form-field-full">
+                                <label>Project Description</label>
+                                <textarea name="projectDescription" class="admin-textarea" rows="3" placeholder="Brief explanation of what the project solves..." required></textarea>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+                            <button type="submit" class="btn-admin btn-admin-primary">
+                                <i class="fas fa-plus"></i> Save Project
+                            </button>
+                            <button type="button" onclick="window.syncAllProjectsFromLiveSite()" class="btn-admin btn-admin-secondary">
+                                <i class="fas fa-sync-alt"></i> Sync All Projects
+                            </button>
+                            <button type="button" onclick="window.resetProjectsToDefault()" class="btn-admin btn-admin-secondary" title="Restore all default projects">
+                                <i class="fas fa-undo"></i> Restore Defaults
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-card-header" style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <h3 style="margin:0;">Existing Portfolio Items</h3>
+                        <span id="adminProjectsCountBadge" class="admin-badge-tag" style="background:#DCFCE7; color:#166534; font-size:0.78rem;">6 Total Projects</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                        <button type="button" onclick="window.cleanAllProjectBackgrounds()" class="btn-admin btn-admin-primary btn-admin-sm" title="Automatically remove backgrounds & fake checkerboards from all project images">
+                            <i class="fas fa-magic"></i> Auto-Clean Backgrounds
+                        </button>
+                        <button type="button" onclick="window.syncAllProjectsFromLiveSite()" class="btn-admin btn-admin-secondary btn-admin-sm" title="Sync live site projects">
+                            <i class="fas fa-sync-alt"></i> Sync
+                        </button>
+                        <input type="text" id="portfolioSearchInput" class="admin-input" placeholder="Search projects..." style="width:180px; margin:0;">
+                    </div>
+                </div>
+
+                <div class="admin-projects-grid" id="adminPortfolioGrid">
+                    <!-- Project cards injected dynamically -->
+                </div>
+            </section>
+
+            <!-- Tab 3: Hero & Content Copy Editor -->
+            <section id="tab-content" class="tab-pane">
+                <h2 class="admin-section-title">Hero & Homepage Copy Editor</h2>
+                <p class="admin-section-subtitle">Customize headline text, button text, mission, vision, and contact details in real time.</p>
+
+                <div class="admin-card-box" style="background: #F8FAFC; border-color: #22C55E;">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-eye" style="color:#22C55E;"></i> Live Hero Section Preview</h3>
+                    </div>
+                    <div id="heroLivePreview" style="padding: 1rem; background: white; border-radius: 8px; border: 1px solid #E2E8F0;">
+                        <!-- Live preview injected dynamically -->
+                    </div>
+                </div>
+
+                <form id="contentEditorForm">
+                    <div class="admin-card-box">
+                        <div class="admin-card-header">
+                            <h3>Hero Section Text</h3>
+                        </div>
+                        <div class="form-grid-3">
+                            <div class="admin-form-group">
+                                <label>Headline Part 1</label>
+                                <input type="text" name="heroBefore" class="admin-input" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Highlight Text (Green)</label>
+                                <input type="text" name="heroHighlight" class="admin-input" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Headline Part 2</label>
+                                <input type="text" name="heroAfter" class="admin-input" required>
+                            </div>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Hero Description Subtitle</label>
+                            <textarea name="heroDescription" class="admin-textarea" rows="3" required></textarea>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="admin-form-group">
+                                <label>Primary Button Label</label>
+                                <input type="text" name="heroPrimaryBtnText" class="admin-input" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Primary Button URL / Link</label>
+                                <input type="text" name="heroPrimaryBtnUrl" class="admin-input" placeholder="e.g. #contact or https://..." required>
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="admin-form-group">
+                                <label>Secondary Button Label</label>
+                                <input type="text" name="heroSecondaryBtnText" class="admin-input" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Secondary Button URL / Link</label>
+                                <input type="text" name="heroSecondaryBtnUrl" class="admin-input" placeholder="e.g. #about or https://..." required>
+                            </div>
+                        </div>
+                        <div class="form-grid-3">
+                            <div class="admin-form-group">
+                                <label>Stat #1</label>
+                                <input type="text" name="heroStat1" class="admin-input" placeholder="500+ Youth Trained" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Stat #2</label>
+                                <input type="text" name="heroStat2" class="admin-input" placeholder="25+ Projects Completed" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Stat #3</label>
+                                <input type="text" name="heroStat3" class="admin-input" placeholder="3 Countries Reached" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-header">
+                            <h3>About, Mission & Vision Statements</h3>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Our Story Paragraph</label>
+                            <textarea name="aboutStory" class="admin-textarea" rows="3" required></textarea>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="admin-form-group">
+                                <label>Mission Statement</label>
+                                <textarea name="missionText" class="admin-textarea" rows="3" required></textarea>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Vision Statement</label>
+                                <textarea name="visionText" class="admin-textarea" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-header">
+                            <h3>Footer & Summary</h3>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Footer Summary Text</label>
+                            <textarea name="footerSummary" class="admin-textarea" rows="2" required></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-admin btn-admin-primary" style="padding:0.75rem 1.5rem;">
+                        <i class="fas fa-floppy-disk"></i> Save & Apply Changes
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tab 4: Executive Team Manager -->
+            <section id="tab-team" class="tab-pane">
+                <h2 class="admin-section-title">Executive Team Manager</h2>
+                <p class="admin-section-subtitle">Manage profiles of Kiyuhub leaders and technical heads.</p>
+
+                <div class="admin-card-box">
+                    <div class="admin-card-header">
+                        <h3>Add or Edit Team Member</h3>
+                    </div>
+                    <form id="teamMemberForm">
+                        <div class="form-grid-2">
+                            <div class="admin-form-group">
+                                <label>Member Full Name</label>
+                                <input type="text" name="memberName" class="admin-input" placeholder="e.g. Yussif Nuhu" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Role / Title</label>
+                                <input type="text" name="memberRole" class="admin-input" placeholder="e.g. Overall Lead" required>
+                            </div>
+                            <div class="admin-form-group form-field-full">
+                                <div class="image-uploader-label-row">
+                                    <label style="margin-bottom:0; font-weight:600;">Member Photo</label>
+                                    <div class="image-uploader-tabs" id="teamImageTabs">
+                                        <button type="button" class="image-tab-btn active" onclick="switchImageSourceTab('team', 'upload')">
+                                            <i class="fas fa-upload"></i> Upload Photo
+                                        </button>
+                                        <button type="button" class="image-tab-btn" onclick="switchImageSourceTab('team', 'url')">
+                                            <i class="fas fa-link"></i> Photo URL
+                                        </button>
+                                        <button type="button" class="image-tab-btn" onclick="switchImageSourceTab('team', 'presets')">
+                                            <i class="fas fa-user-circle"></i> Sample Photos
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden primary input used by form submit -->
+                                <input type="hidden" name="memberImage" id="memberImageInput" value="../images/yussif.jpg" required>
+
+                                <!-- Upload Box View -->
+                                <div id="teamUploadBox" class="image-dropzone-box">
+                                    <input type="file" id="teamFileInput" accept="image/*" class="admin-file-hidden" onchange="handleImageFileUpload(event, 'team')">
+                                    <div class="dropzone-inner" onclick="document.getElementById('teamFileInput').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event, 'team')">
+                                        <i class="fas fa-cloud-arrow-up dropzone-icon"></i>
+                                        <p class="dropzone-title">Click to browse or drag & drop team member photo</p>
+                                        <span class="dropzone-hint">Supports PNG, JPG, JPEG, WebP (auto-optimized)</span>
+                                    </div>
+                                </div>
+
+                                <!-- URL Input View -->
+                                <div id="teamUrlBox" class="image-url-box" style="display:none;">
+                                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                        <input type="text" id="teamImageUrlTextInput" class="admin-input" placeholder="../images/yussif.jpg or https://..." oninput="updateImagePreview('team', this.value)" style="margin:0; flex:1; min-width:200px;">
+                                        <button type="button" class="btn-admin btn-admin-primary btn-admin-sm" onclick="applyMagicBackgroundRemoval('team')" style="white-space:nowrap;">
+                                            <i class="fas fa-wand-magic-sparkles"></i> Remove Background
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Presets View -->
+                                <div id="teamPresetsBox" class="image-presets-box" style="display:none;">
+                                    <div class="preset-images-wrapper">
+                                        <span class="preset-chip" onclick="setTeamPresetImage('../images/yussif.jpg')">Yussif Nuhu</span>
+                                        <span class="preset-chip" onclick="setTeamPresetImage('../images/Aidershub.jpeg')">AidersHub Photo</span>
+                                        <span class="preset-chip" onclick="setTeamPresetImage('../images/favicon.png')">Default Avatar</span>
+                                    </div>
+                                </div>
+
+                                <!-- Live Preview Row -->
+                                <div id="teamPreviewWrapper" class="image-preview-card" style="display:none;">
+                                    <div class="preview-img-container" style="border-radius:50%;">
+                                        <img id="teamPreviewImg" src="" alt="Team Preview" style="object-fit:cover; width:100%; height:100%;">
+                                    </div>
+                                    <div class="preview-details">
+                                        <div class="preview-badges-row">
+                                            <span class="preview-source-badge" id="teamPreviewBadge">Selected Photo</span>
+                                            <span class="preview-transparent-badge" id="teamTransparentBadge" style="display:none;">
+                                                <i class="fas fa-wand-magic-sparkles"></i> Transparent
+                                            </span>
+                                        </div>
+                                        <span class="preview-path-text" id="teamPreviewText"></span>
+                                    </div>
+                                    <div class="preview-actions-group">
+                                        <button type="button" class="btn-magic-bg" id="teamMagicBtn" onclick="applyMagicBackgroundRemoval('team')" title="Remove background & make transparent">
+                                            <i class="fas fa-wand-magic-sparkles"></i> Remove Background
+                                        </button>
+                                        <button type="button" class="btn-restore-bg" id="teamRestoreBtn" onclick="restoreOriginalImage('team')" style="display:none;" title="Restore original photo">
+                                            <i class="fas fa-undo"></i> Restore Original
+                                        </button>
+                                        <button type="button" class="btn-clear-preview" onclick="clearImageSelection('team')" title="Clear / Change Photo">
+                                            <i class="fas fa-times"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="admin-form-group form-field-full">
+                                <label>Bio Description</label>
+                                <textarea name="memberBio" class="admin-textarea" rows="3" placeholder="Brief profile..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-admin btn-admin-primary">
+                            <i class="fas fa-user-plus"></i> Save Team Member
+                        </button>
+                    </form>
+                </div>
+
+                <h3 style="margin:1.5rem 0 1rem 0;">Current Executive Team</h3>
+                <div id="adminTeamGrid" style="display:flex; flex-direction:column; gap:1rem;">
+                    <!-- Team members list injected dynamically -->
+                </div>
+            </section>
+
+            <!-- Tab 5: Services & Programs Manager -->
+            <section id="tab-services" class="tab-pane">
+                <h2 class="admin-section-title">Services & Programs Manager</h2>
+                <p class="admin-section-subtitle">Edit descriptions, features, and links for Kiyuhub offerings.</p>
+
+                <div id="adminServicesContainer">
+                    <!-- Services editor forms injected dynamically -->
+                </div>
+            </section>
+
+            <!-- Tab 6: Contact Inquiries Inbox -->
+            <section id="tab-inquiries" class="tab-pane">
+                <h2 class="admin-section-title">Inquiries & Contact Submissions Inbox</h2>
+                <p class="admin-section-subtitle">Messages received from visitors submitting the website contact form.</p>
+
+                <!-- Inquiry KPI Stats Row -->
+                <div class="inquiry-stats-row">
+                    <div class="inquiry-stat-card">
+                        <div>
+                            <h5>Total Received</h5>
+                            <div class="num" id="inquiryStatTotal">0</div>
+                        </div>
+                        <i class="fas fa-inbox text-blue-500" style="font-size:1.5rem; color:#3B82F6;"></i>
+                    </div>
+                    <div class="inquiry-stat-card">
+                        <div>
+                            <h5>Unread</h5>
+                            <div class="num" id="inquiryStatUnread" style="color:#DC2626;">0</div>
+                        </div>
+                        <i class="fas fa-envelope-open text-red-500" style="font-size:1.5rem; color:#EF4444;"></i>
+                    </div>
+                    <div class="inquiry-stat-card">
+                        <div>
+                            <h5>Replied</h5>
+                            <div class="num" id="inquiryStatReplied" style="color:#16A34A;">0</div>
+                        </div>
+                        <i class="fas fa-reply-all text-emerald-500" style="font-size:1.5rem; color:#22C55E;"></i>
+                    </div>
+                </div>
+
+                <!-- Inbox Toolbar: Search & Filters -->
+                <div class="inquiry-toolbar">
+                    <div class="inquiry-filters" id="inquiryFilterGroup">
+                        <button class="inquiry-filter-btn active" data-filter="all">All Inquiries</button>
+                        <button class="inquiry-filter-btn" data-filter="Unread">Unread</button>
+                        <button class="inquiry-filter-btn" data-filter="Read">Read</button>
+                        <button class="inquiry-filter-btn" data-filter="Replied">Replied</button>
+                    </div>
+
+                    <div class="inquiry-search-box">
+                        <input type="text" id="inquirySearchInput" class="admin-input" placeholder="Search sender, email, subject..." style="width:260px; padding-left:1rem;">
+                        <button id="addTestInquiryBtn" class="btn-admin btn-admin-secondary btn-admin-sm" title="Simulate receiving a new contact submission">
+                            <i class="fas fa-plus-circle"></i> Test Submission
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-card-box">
+                    <div class="admin-table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Sender Info</th>
+                                    <th>Subject & Message Preview</th>
+                                    <th>Received Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminInquiriesTableBody">
+                                <!-- Inquiries injected dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 7: System Settings & Backup -->
+            <section id="tab-settings" class="tab-pane">
+                <h2 class="admin-section-title">System Settings & Data Management</h2>
+                <p class="admin-section-subtitle">Export/Import JSON backup or reset CMS content to default values.</p>
+
+                <div class="admin-card-box">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-database"></i> CMS Backup & Restore</h3>
+                    </div>
+                    <p style="font-size:0.9rem; color:#64748B; margin-bottom:1rem;">
+                        Export all CMS page copy, portfolio projects, team members, and services into a portable JSON backup file.
+                    </p>
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                        <button id="exportCMSJsonBtn" class="btn-admin btn-admin-primary">
+                            <i class="fas fa-download"></i> Export JSON Backup
+                        </button>
+                        <button id="resetCMSDefaultsBtn" class="btn-admin btn-admin-danger">
+                            <i class="fas fa-rotate-left"></i> Reset to Default Content
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-card-box">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-key"></i> Administrator Account</h3>
+                    </div>
+                    <p style="font-size:0.9rem; color:#64748B;">
+                        Primary Admin Email: <strong>kiyuhubofficial@gmail.com</strong><br>
+                        Password Protection: Hash Encrypted in Session
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Inquiry Details & Reply Modal -->
+    <div id="inquiryModal" class="admin-modal-overlay">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fas fa-envelope-open-text" style="color:#22C55E; font-size:1.2rem;"></i>
+                    <h3 style="margin:0; font-size:1.2rem; font-weight:700;">Inquiry Details & Reply</h3>
+                </div>
+                <button type="button" class="admin-modal-close" id="closeInquiryModalBtn">&times;</button>
+            </div>
+
+            <!-- Modal Body Content Injected Dynamically -->
+            <div id="inquiryModalBody">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Master Admin Script -->
+    <script src="../admin.js"></script>
+</body>
+</html>

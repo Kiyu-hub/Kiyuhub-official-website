@@ -1,0 +1,6 @@
+{
+  "name": "Kiyuhub Website",
+  "description": "Kiyuhub empowers African youth through technology solutions, digital training, software development, and hardware sales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
