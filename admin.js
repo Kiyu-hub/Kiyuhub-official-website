@@ -281,7 +281,7 @@
                     if (idx === 2 || (serv.title && serv.title.toLowerCase().includes('hardware'))) {
                         if (!serv.link || serv.link === '#contact' || serv.link.includes('prime-access-store')) {
                             serv.link = 'https://whatsapp.com/channel/0029VbCpO4WJUM2SZFhSuJ2h';
-                            serv.buttonText = 'Join WhatsApp Channel';
+                            serv.buttonText = 'Connect';
                             hasChanges = true;
                         }
                     }
@@ -412,15 +412,6 @@
             });
         }
 
-        if (demoBtn) {
-            demoBtn.addEventListener('click', function () {
-                if (loginForm) {
-                    loginForm.email.value = 'kiyuhubofficial@gmail.com';
-                    loginForm.password.value = 'kiyu@69458';
-                    loginForm.dispatchEvent(new Event('submit'));
-                }
-            });
-        }
 
         if (togglePasswordBtn && passwordInput) {
             togglePasswordBtn.addEventListener('click', function () {
